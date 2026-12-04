@@ -4,6 +4,26 @@ A headless, voluntary GPU fleet registry: no head, and it keeps running after an
 v1 of an earlier registry (v0, kept frozen as the reference). v0 had a root key that countersigned
 everything, and its own G1 reported the gap (|/-): "whoever holds the root can rewrite history". v1 has no root.
 
+## Why
+At a US Senate hearing on AI chip smuggling, NVIDIA's CEO said NVIDIA had built "fleet intelligence" to "verify the
+identity and the location of our chip[s] ... not [at] our customers, but our customers' customers". He gave no
+technical detail. He also said that knowing "the end users several layers down the supply chain" is "nearly
+impossible". A senator asked for a chain-of-custody framework.
+
+A vendor-run system has one head. It sees everything, and everyone has to trust its report. zombie-fleet is a
+voluntary, open alternative that anyone can check: owners register their own cards, peers witness each other and
+time each other, and no single party (including whoever started it) can quietly rewrite the record.
+What it is not: it doesn't catch smugglers who never join, and it doesn't have hardware-attested chip identity yet.
+Its value is that gaps stand out.
+
+Next (design, not built):
+- **Know your end user, one hop at a time**: each seller signs "I know this buyer" into the transfer, and chained
+  hops reach the end user. An unsigned hop shows up as a gap.
+- **Protected source**: a buyer's identity is published only as a salted hash and sealed with the seller. It is
+  opened only on a trigger (fork, double sale, location lie) and only by a threshold of peers (e.g. 3 of 5).
+  Honest buyers stay private; cheaters lose their privacy.
+- Optional hardware-attested identity for data-center cards. Optional daily OpenTimestamps anchor of the view root.
+
 ## Where this comes from
 - [BikeChainz](https://github.com/3x3xX3N0N/BikeChainz): a chain cannot vouch for its own head, so trust comes from
   outside readers (here: other peers' witnesses and fork proofs). Every green check must go red when the thing it checks
