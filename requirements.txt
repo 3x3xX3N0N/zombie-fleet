@@ -1,0 +1,2 @@
+# zombie-fleet v2: PQ signature schemes come from pqchain (pinned commit; it pins dilithium-py, slh-dsa, cryptography)
+pqchain @ git+https://github.com/verdantbloom/pqchain@bbf5832f8e4c240881a0aba6dcae9e5da664715f
