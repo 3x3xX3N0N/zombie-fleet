@@ -398,7 +398,9 @@ class Store:
                 pend[e["hash"]] = e
             self._drain()
             n = len(self.logs.get(pub, []))
-            return "new" if n > s and self.logs[pub][s]["hash"] == e["hash"] else "pending"
+            if n > s and self.logs[pub][s]["hash"] == e["hash"]:
+                return "new"
+            return "pending" if e["hash"] in pend else "bad"
 
     def offer_proof(self, p):
         """a fork proof is self-verifying: same key, same seq, two valid signatures (under the log's cert), different
